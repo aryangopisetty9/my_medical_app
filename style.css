@@ -1,0 +1,406 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  background:
+    radial-gradient(circle at center, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.9) 100%),
+    radial-gradient(circle at center, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0) 70%),
+    url('background.png') no-repeat center center;
+  background-size: cover;
+  background-blend-mode: overlay;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-title {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px 40px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.3), rgba(0, 0, 0, 0.5));
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4), 0 0 10px rgba(212, 175, 55, 0.2);
+  text-shadow: 0 0 5px rgba(212, 175, 55, 0.7);
+  margin-bottom: 20px;
+  z-index: 20;
+  width: 100%;
+  max-width: 800px;
+}
+
+.button-group {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  z-index: 15;
+}
+
+.glow-button {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease-in-out;
+  z-index: 5;
+  width: 250px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#checkBtn {
+  order: 2;
+}
+
+#medicationBtn {
+  order: 1;
+}
+
+#precautionsBtn {
+  order: 3;
+}
+
+.glow-button:hover {
+  color: gold;
+  text-shadow: 0 0 10px gold, 0 0 20px gold, 0 0 30px gold;
+  border-color: gold;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 15px gold, 0 0 30px gold, 0 0 45px gold, 0 0 60px gold;
+  transform: scale(1.05);
+}
+
+#analyzeBtn, #getMedicationBtn, #getPrecautionsBtn, #closeBtn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  width: auto;
+}
+
+#analyzeBtn:hover, #getMedicationBtn:hover, #getPrecautionsBtn:hover, #closeBtn:hover {
+  color: gold;
+  text-shadow: 0 0 10px gold, 0 0 20px gold, 0 0 30px gold;
+  border-color: gold;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 15px gold, 0 0 30px gold, 0 0 45px gold, 0 0 60px gold;
+  transform: scale(1.05);
+}
+
+#closeBtn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+@media (max-width: 1200px) {
+  body {
+    background:
+      radial-gradient(circle at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%),
+      radial-gradient(circle at center, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 75%),
+      url('background.png') no-repeat center center;
+    background-size: cover;
+    background-blend-mode: overlay;
+  }
+  .glow-button {
+    width: 200px;
+    height: 50px;
+    font-size: 1rem;
+  }
+  .button-group {
+    gap: 15px;
+  }
+  .app-title {
+    font-size: 2rem;
+    padding: 15px 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background:
+      radial-gradient(circle at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.8) 100%),
+      radial-gradient(circle at center, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0) 80%),
+      url('background.png') no-repeat center center;
+    background-size: cover;
+    background-blend-mode: overlay;
+  }
+  .button-group {
+    flex-direction: column;
+    gap: 10px;
+    width: 180px;
+  }
+  .glow-button {
+    width: 180px;
+    height: 45px;
+    font-size: 0.9rem;
+  }
+  #checkBtn, #medicationBtn, #precautionsBtn {
+    order: 0;
+  }
+  .app-title {
+    font-size: 1.5rem;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+  }
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: rgba(0,0,0,0.85);
+  border: 2px solid gold;
+  border-radius: 8px;
+  min-width: 220px;
+  box-shadow: 0 0 20px gold, 0 0 40px gold;
+  z-index: 10;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.dropdown-content div {
+  padding: 12px;
+  cursor: pointer;
+  color: gold;
+  transition: 0.2s;
+  text-align: center;
+}
+
+.dropdown-content div:hover {
+  background: rgba(255, 215, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.dropdown.active .dropdown-content {
+  display: block;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.81);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.medication-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.81);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.medication-overlay.active {
+  display: flex;
+}
+
+.precautions-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.81);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.precautions-overlay.active {
+  display: flex;
+}
+
+.overlay-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.left-panel {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0;
+  padding: 20px;
+  color: white;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  gap: 15px;
+}
+
+.left-panel select {
+  margin: 0;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  color: black;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="%23333333" d="M7 10l5 5 5-5z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+}
+
+.left-panel input {
+  margin: 0;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  color: black;
+}
+
+.left-panel textarea {
+  margin: 0;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  width: 100%;
+  box-sizing: border-box;
+  background: white;
+  color: black;
+  resize: vertical;
+  max-height: 100px;
+}
+
+.right-panel {
+  flex: 3;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  color: white;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.right-panel-top {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  color: white;
+  overflow-y: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.right-panel-bottom {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  color: white;
+  overflow-y: auto;
+}
+
+.right-panel h2, .medication-right-panel h2 {
+  margin-top: 0;
+}
+
+.right-panel h3, .medication-right-panel h3 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  color: gold;
+  font-size: 1.2rem;
+}
+
+.right-panel p, .medication-right-panel p {
+  margin: 5px 0;
+}
+
+.medication-right-panel ul {
+  margin: 5px 0 10px 20px;
+  padding: 0;
+}
+
+.medication-right-panel li {
+  list-style-type: disc;
+  margin-bottom: 5px;
+}
+
+.medication-overlay .overlay-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.medication-left-panel {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0;
+  padding: 20px;
+  color: white;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  gap: 15px;
+}
+
+.medication-right-panel {
+  flex: 3;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  color: white;
+  height: 100%;
+  overflow-y: auto;
+}

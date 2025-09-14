@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnose Your Symptoms</title>
+  <link rel="icon" href="data:;base64,=">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="app-title">Diagnose Your Symptoms</h1>
+  <div class="button-group">
+    <div class="glow-button" id="checkBtn">Check Your Problem</div>
+    <div class="glow-button" id="medicationBtn">Know Your Medication</div>
+    <div class="glow-button" id="precautionsBtn">Know Any Disease Precautions</div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="overlay-content">
+      <div class="left-panel">
+        <div class="dropdown" id="modeDropdown">
+          <div class="glow-button">Select Mode</div>
+          <div class="dropdown-content">
+            <div data-mode="classical">Classical ML Mode</div>
+            <div data-mode="quantum">Quantum ML Mode</div>
+            <div data-mode="hybrid">Hybrid ML Mode</div>
+          </div>
+        </div>
+        <h2>Enter Your Problem</h2>
+        <div class="dropdown" id="symptomDropdown">
+          <input type="text" placeholder="Select Symptoms (comma-separated)" id="symptomInput">
+          <div class="dropdown-content" id="symptomContent"></div>
+        </div>
+        <select>
+          <option selected disabled>Severity</option>
+          <option>Mild</option>
+          <option>Moderate</option>
+          <option>Severe</option>
+        </select>
+        <textarea placeholder="Additional Info"></textarea>
+        <button id="analyzeBtn">Analyze</button>
+        <div class="glow-button" id="closeBtn">Close</div>
+      </div>
+      <div class="right-panel" id="rightPanel">
+        <h2>Analysis / Prediction</h2>
+        <p><strong>Mode Used:</strong> N/A</p>
+        <p><strong>Input Symptoms:</strong> N/A</p>
+        <p><strong>Predicted Condition and Probability %:</strong> N/A</p>
+        <p><strong>Top 3 Possible Conditions with Probabilities:</strong></p>
+        <ul><li>No data</li></ul>
+        <p><strong>Description (short explanation of the disease):</strong> N/A</p>
+        <p><strong>Common Symptoms (why it matched):</strong> N/A</p>
+        <p><strong>Severity Level (mild / moderate / severe):</strong> N/A</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="medication-overlay" id="medicationOverlay">
+    <div class="overlay-content">
+      <div class="medication-left-panel">
+        <h2>Enter Your Disease and Your Details</h2>
+        <div class="dropdown" id="diseaseDropdown">
+          <input type="text" placeholder="Select Disease" id="diseaseInput">
+          <div class="dropdown-content" id="diseaseContent"></div>
+        </div>
+        <input type="number" placeholder="Enter Your Age" id="ageInput">
+        <select id="genderSelect">
+          <option selected disabled>Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Others</option>
+        </select>
+        <button id="getMedicationBtn">Get Medication</button>
+        <div class="glow-button" id="closeBtn">Close</div>
+      </div>
+      <div class="medication-right-panel" id="medicationRightPanel">
+        <h2>Your Medications</h2>
+        <p>Please select a disease, age, and gender, then click "Get Medication" to view recommendations.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="precautions-overlay" id="precautionsOverlay">
+    <div class="overlay-content">
+      <div class="left-panel">
+        <h2>Enter Your Disease and Your Details</h2>
+        <div class="dropdown" id="precautionsDiseaseDropdown">
+          <input type="text" placeholder="Select Disease" id="precautionsDiseaseInput">
+          <div class="dropdown-content" id="precautionsDiseaseContent"></div>
+        </div>
+        <input type="number" placeholder="Enter Your Age" id="precautionsAgeInput">
+        <select id="precautionsGenderSelect">
+          <option selected disabled>Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Others</option>
+        </select>
+        <button id="getPrecautionsBtn">Get info of the disease and precautions</button>
+        <div class="glow-button" id="closeBtn">Close</div>
+      </div>
+      <div class="right-panel">
+        <div class="right-panel-top">
+          <h2>About the Disease</h2>
+          <h3>Name of the Disease:</h3>
+          <p>Select a disease to view details.</p>
+          <h3>About the Disease:</h3>
+          <p>Select a disease to view details.</p>
+        </div>
+        <div class="right-panel-bottom">
+          <h2>Precautions for the Disease</h2>
+          <h3>General Precautions:</h3>
+          <p>Select a disease to view details.</p>
+          <h3>Lifestyle Advice:</h3>
+          <p>Select a disease to view details.</p>
+          <h3>Age-Based Adjustments:</h3>
+          <p>Select a disease to view details.</p>
+          <h3>Gender-Specific Considerations:</h3>
+          <p>Select a disease to view details.</p>
+          <h3>Warnings:</h3>
+          <p>Select a disease to view details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
