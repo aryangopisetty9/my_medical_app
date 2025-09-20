@@ -119,6 +119,67 @@ body {
   right: 20px;
 }
 
+/* New hovering box styles */
+.hover-box {
+  position: absolute;
+  top: calc(50% + 70px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(250px * 3 + 20px * 2); /* Width of 3 buttons + gaps */
+  height: 60px; /* Same height as buttons */
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  transition: all 0.3s ease-in-out;
+}
+
+.hover-box:hover {
+  color: gold;
+  text-shadow: 0 0 10px gold, 0 0 20px gold, 0 0 30px gold;
+  border-color: gold;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 15px gold, 0 0 30px gold, 0 0 45px gold, 0 0 60px gold;
+  transform: translateX(-50%) scale(1.02);
+}
+
+.facts-header {
+  color: gold;
+  font-weight: bold;
+  margin-right: 10px;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.facts-container {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fact {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.fact.active {
+  opacity: 1;
+}
+
 @media (max-width: 1200px) {
   body {
     background:
@@ -139,6 +200,14 @@ body {
   .app-title {
     font-size: 2rem;
     padding: 15px 30px;
+  }
+  .hover-box {
+    width: calc(200px * 3 + 15px * 2);
+    height: 50px;
+    top: calc(50% + 65px);
+  }
+  .facts-header, .fact {
+    font-size: 0.9rem;
   }
 }
 
@@ -168,6 +237,22 @@ body {
     font-size: 1.5rem;
     padding: 10px 20px;
     margin-bottom: 15px;
+  }
+  .hover-box {
+    width: 180px;
+    height: 45px;
+    top: calc(50% + 150px);
+    flex-direction: column;
+    padding: 5px;
+  }
+  .facts-header {
+    margin-right: 0;
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+  }
+  .fact {
+    font-size: 0.7rem;
+    text-align: center;
   }
 }
 
@@ -218,7 +303,7 @@ body {
   display: none;
   justify-content: center;
   align-items: center;
-  z-index: 10;
+  z-index: 30;
 }
 
 .overlay.active {
@@ -235,7 +320,7 @@ body {
   display: none;
   justify-content: center;
   align-items: center;
-  z-index: 10;
+  z-index: 30;
 }
 
 .medication-overlay.active {
@@ -252,7 +337,7 @@ body {
   display: none;
   justify-content: center;
   align-items: center;
-  z-index: 10;
+  z-index: 30;
 }
 
 .precautions-overlay.active {

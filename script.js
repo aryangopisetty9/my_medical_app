@@ -98,7 +98,7 @@ const precautionsDiseaseInput = document.getElementById('precautionsDiseaseInput
 const precautionsDiseaseContent = document.getElementById('precautionsDiseaseContent');
 let selectedMode = "classical";
 const buttonGroup = document.querySelector('.button-group');
-const currentDateTime = new Date('2025-09-15T00:24:00+05:30');
+const currentDateTime = new Date('2025-09-15T11:52:00+05:30'); // Updated to 11:52 AM IST, September 15, 2025
 
 // Fetch diseases from backend
 async function fetchDiseases() {
@@ -159,7 +159,7 @@ function populateDiseaseDropdown(inputElement, contentElement, dropdownElement) 
           const div = document.createElement('div');
           div.textContent = disease;
           div.addEventListener('click', () => {
-            inputElement.value = disease;
+            inputElement.value = disease; // Limit to one disease
             contentElement.innerHTML = '';
             dropdownElement.classList.remove('active');
           });
@@ -177,6 +177,20 @@ function populateDiseaseDropdown(inputElement, contentElement, dropdownElement) 
   inputElement.addEventListener('click', () => {
     if (inputElement.value.trim().length >= 1) {
       inputElement.dispatchEvent(new Event('input'));
+    } else if (diseases.length > 0) {
+      // Populate all diseases when input is empty and clicked
+      contentElement.innerHTML = '';
+      diseases.forEach(disease => {
+        const div = document.createElement('div');
+        div.textContent = disease;
+        div.addEventListener('click', () => {
+          inputElement.value = disease; // Limit to one disease
+          contentElement.innerHTML = '';
+          dropdownElement.classList.remove('active');
+        });
+        contentElement.appendChild(div);
+      });
+      dropdownElement.classList.add('active');
     }
   });
 }
@@ -506,3 +520,16 @@ analyzeBtn.addEventListener('click', async () => {
     rightPanel.innerHTML = `<h2>Error</h2><p>Cannot connect to backend. Is Flask running? Details: ${err.message} (Logged at ${currentDateTime.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })})</p>`;
   }
 });
+
+// Fact rotation logic
+const facts = document.querySelectorAll('.fact');
+let factIndex = 0;
+
+function rotateFacts() {
+  facts.forEach(fact => fact.classList.remove('active'));
+  facts[factIndex].classList.add('active');
+  factIndex = (factIndex + 1) % facts.length;
+}
+
+setInterval(rotateFacts, 3000);
+rotateFacts();

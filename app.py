@@ -37,13 +37,39 @@ le = None
 if os.path.exists(LABEL_ENCODER_FILE):
     try:
         le = joblib.load(LABEL_ENCODER_FILE)
-        print(f"Loaded label encoder: {LABEL_ENCODER_FILE}")
+        if le is None or not hasattr(le, 'classes_'):
+            print(f"WARNING: Invalid LabelEncoder in {LABEL_ENCODER_FILE}. Run quantum_ml.py or hybrid_ml.py to regenerate.")
+        else:
+            print(f"Loaded label encoder: {LABEL_ENCODER_FILE}")
     except Exception as e:
         print(f"Error loading label encoder: {e}")
 else:
     print(f"WARNING: Label encoder file ({LABEL_ENCODER_FILE}) not found. Run quantum_ml.py or hybrid_ml.py to train and generate it.")
 
 # ------------------ Quantum ------------------
+class QuantumNN(nn.Module):
+    def __init__(self, n_qubits, num_classes):
+        super().__init__()
+        self.fc = nn.Linear(n_qubits, num_classes)
+
+    def forward(self, x):
+        return self.fc(x)
+
+quantum_model = None
+if os.path.exists(QUANTUM_MODEL_FILE) and le is not None:
+    try:
+        df = pd.read_csv("medical_data.csv")
+        n_qubits = min(3, len(df.columns) - 1)  # Assuming 3 numerical features
+        quantum_model = QuantumNN(n_qubits, len(le.classes_))
+        quantum_model.load_state_dict(torch.load(QUANTUM_MODEL_FILE, map_location=torch.device('cpu')))
+        quantum_model.eval()
+        print(f"Loaded quantum model: {QUANTUM_MODEL_FILE}")
+    except Exception as e:
+        print(f"Error loading quantum model: {e}")
+else:
+    print(f"WARNING: Quantum model file ({QUANTUM_MODEL_FILE}) or label encoder not found. Run quantum_ml.py to train.")
+
+# ------------------ Hybrid ------------------
 class QuantumLayer(nn.Module):
     def __init__(self, n_qubits):
         super().__init__()
@@ -73,31 +99,6 @@ class QuantumLayer(nn.Module):
             results.append(exp_vals)
         return torch.tensor(results, dtype=torch.float32)
 
-class QuantumNN(nn.Module):
-    def __init__(self, n_qubits, num_classes):
-        super().__init__()
-        self.q_layer = QuantumLayer(n_qubits)
-        self.fc = nn.Linear(n_qubits, num_classes)
-
-    def forward(self, x):
-        q_out = self.q_layer(x)
-        return self.fc(q_out)
-
-quantum_model = None
-if os.path.exists(QUANTUM_MODEL_FILE) and le is not None:
-    try:
-        df = pd.read_csv("medical_data.csv")
-        n_qubits = min(3, len(df.columns) - 1)
-        quantum_model = QuantumNN(n_qubits, len(le.classes_))
-        quantum_model.load_state_dict(torch.load(QUANTUM_MODEL_FILE, map_location=torch.device('cpu')))
-        quantum_model.eval()
-        print(f"Loaded quantum model: {QUANTUM_MODEL_FILE}")
-    except Exception as e:
-        print(f"Error loading quantum model: {e}")
-else:
-    print(f"WARNING: Quantum model file ({QUANTUM_MODEL_FILE}) or label encoder not found. Run quantum_ml.py to train.")
-
-# ------------------ Hybrid ------------------
 class HybridNN(nn.Module):
     def __init__(self, tfidf_dim, n_qubits, num_classes):
         super().__init__()
@@ -133,6 +134,9 @@ if os.path.exists(MEDICATION_DATA_FILE):
     try:
         medication_df = pd.read_csv(MEDICATION_DATA_FILE)
         print(f"Loaded medication data: {MEDICATION_DATA_FILE}. Columns: {medication_df.columns.tolist()}")
+        # Debug: Check unique diagnoses
+        unique_diagnoses = medication_df['Diagnosis'].str.lower().dropna().unique()
+        print(f"Number of unique diagnoses: {len(unique_diagnoses)}. Diagnoses: {unique_diagnoses.tolist()[:10]}... (showing first 10)")
     except Exception as e:
         print(f"Error loading medication data: {e}")
 else:
@@ -267,7 +271,7 @@ def get_diseases():
             return jsonify({"error": f"Internal server error: {error_msg}"}), 500
 
         diagnoses = list(set(medication_df['Diagnosis'].str.lower().dropna()))
-        print(f"Returning {len(diagnoses)} diagnoses: {diagnoses}")
+        print(f"Returning {len(diagnoses)} diagnoses: {diagnoses[:10]}... (showing first 10)")
         return jsonify({"diseases": diagnoses}), 200
 
     except Exception as e:
